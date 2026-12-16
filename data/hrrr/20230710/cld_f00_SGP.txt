@@ -1,0 +1,5 @@
+1:0:d=2023071012:TCDC:boundary layer cloud layer:anl::lon=262.527767,lat=36.609077,val=4
+2:686963:d=2023071012:LCDC:low cloud layer:anl::lon=262.527767,lat=36.609077,val=4
+3:1447017:d=2023071012:MCDC:middle cloud layer:anl::lon=262.527767,lat=36.609077,val=0
+4:1795967:d=2023071012:HCDC:high cloud layer:anl::lon=262.527767,lat=36.609077,val=0
+5:2143727:d=2023071012:TCDC:entire atmosphere:anl::lon=262.527767,lat=36.609077,val=4

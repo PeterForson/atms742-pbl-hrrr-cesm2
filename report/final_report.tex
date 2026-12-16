@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\onehalfspacing
+\setlength{\emergencystretch}{1.5em}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\parskip}{0.3em}
+\setlist{itemsep=0pt,topsep=2pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\thv}{\theta_v}
+
+\title{\textbf{Weather and climate model boundary layers:\\ PBL height and shallow cumulus in HRRR and CESM2 at ARM SGP}}
+\author{Peter Kwasi Forson\\ATMS 742 Boundary Layer Dynamics, University of Nevada, Reno}
+\date{Fall 2026}
+
+\begin{document}
+\maketitle
+
+%====================================================================
+\begin{abstract}
+\noindent
+Weather models are judged on individual days and climate models on multi-year statistics, yet both parameterize the same boundary-layer turbulence. I ask how the High-Resolution Rapid Refresh (HRRR) and the Community Earth System Model version~2 (CESM2) differ in summer planetary boundary layer (PBL) height and shallow convection at the Atmospheric Radiation Measurement (ARM) Southern Great Plains (SGP) site, and what each evaluation style reveals. PBL height $h$ is diagnosed with one bulk Richardson method for radiosondes, HRRR and CESM2; the method reproduces ARM's own product to a median of 1~m over 4{,}847 soundings. HRRR is compared with ARM day by day on 22 days in 2023, and CESM2 as a 2001--2014 climatology. CESM2 matches the observed midday $h$ (1{,}404 vs.\ 1{,}408~m), but its night-time stable layer is 2.6 times too deep, its morning growth too slow and its afternoon growth too fast. HRRR is within 1\% of the observed midday median but grows about 2~h late, with a 206-m mean absolute error. HRRR produces about half and CESM2 about a quarter of the observed low cloud. Because the models differ in far more than their turbulence schemes, these results evaluate two modelling systems, not two schemes. Both kinds of model should be evaluated over the full diurnal cycle, night included.
+\end{abstract}
+
+%====================================================================
+\section{Introduction}
+
+The depth of the planetary boundary layer (PBL) sets the volume over which surface heat, moisture and pollutants are mixed and the level where fair-weather cumulus form. Models cannot resolve boundary-layer eddies and must parameterize them, and two widely used models serve different communities. The High-Resolution Rapid Refresh (HRRR) is NOAA's hourly-updating, 3-km weather model \citep{Dowell2022}; its forecasts start from the observed atmosphere and can be checked against a given day. CESM2 is NCAR's global climate model \citep{Danabasoglu2020}; it runs freely for decades and can only be checked statistically.
+
+Three sources from my proposal frame the study. \citet{LiuLiang2010} derived a PBL-height climatology from 58{,}286 soundings in 14 field campaigns and found a land diurnal peak near 15:00 local time, a benchmark for model timing. \citet{Seidel2012}, using a bulk Richardson approach like the one here, found that climate models produce PBLs that are too deep compared with radiosondes because they struggle with stable conditions. \citet{Bogenschutz2012} describe CLUBB, the higher-order closure that in CESM2 replaces separate boundary-layer and shallow-convection schemes; whether it fixes stable-layer and shallow-cloud problems matters for climate, since CESM2's high climate sensitivity has been tied to its cloud and boundary-layer settings \citep{Gettelman2019}.
+
+My research question is: \emph{How do HRRR and CESM2 differ in daytime PBL height and shallow convection, and what does this imply for weather-forecast versus climate-model skill?} It has three parts: (Q1) PBL height: its magnitude, timing and how each model diagnoses it; (Q2) shallow convection, measured by low-cloud fraction; (Q3) what event-based and statistical evaluation each reveal. Because the two models differ in much more than turbulence schemes (Section~\ref{sec:caveat}), the comparison is between two complete modelling systems as they are used in practice.
+
+%====================================================================
+\section{Data and methods}
+
+\subsection{Site, observations and models}
+All data are for the ARM SGP Central Facility C1 (36.61$^\circ$N, 97.49$^\circ$W, 318~m above sea level; Fig.~\ref{fig:domain}). Times are Central Daylight Time (CDT = UTC$-$5) and heights are above ground. Observations are ARM radiosondes, ARM's radiosonde PBL-height product PBLHT-SONDE \citep{Sivaraman2013} for validation, the ceilometer (cloud-base height), and the Doppler lidar vertical-velocity statistics product \citep{Newsom2019}, which gives hourly profiles of the vertical-velocity variance $\overline{w'^2}$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/fig0_study_domain.pdf}
+\caption{Study domain. (a) Contiguous United States with Oklahoma outlined. (b) Oklahoma with the ARM SGP Central Facility C1 (star), the CESM2 grid cell used (orange, $0.94^\circ\times1.25^\circ$, about 100~km across, centred 36~km south of C1) and, in the inset, the 3-km HRRR grid with the cell containing C1 (blue). The map shows the scale gap between a point measurement and the two models.}
+\label{fig:domain}
+\end{figure}
+
+\emph{Weather track.} HRRR version~4, 12~UTC runs, forecast hours 0--12 (07--19~CDT), native levels at the grid point nearest C1, on 22 summer (June--August, JJA) days of 2023: 19 clear days, which isolate dry convective growth, and 3 shallow-cumulus days (8 and 18 June, 27 August).
+
+\emph{Climate track.} CESM2 CMIP6 historical simulation, member r11i1p1f1 \citep{Danabasoglu2019data}, nominal $1^\circ$ grid, 32 levels: 6-hourly instantaneous temperature, humidity, winds and surface pressure (19, 01, 07, 13~CDT) for JJA 2001--2014, plus the model's daily-mean native PBL height (PBLH) and monthly low-cloud fraction (CLDLOW, cloud below 700~hPa) from the same run. CESM2 is compared with ARM as a climatology, never date by date.
+
+\subsection{A common PBL-height diagnostic}
+Because each dataset defines PBL height its own way, I diagnose $h$ identically for ARM, HRRR and CESM2 with the bulk Richardson number \citep{Vogelezang1996,Seidel2012}:
+\begin{equation}
+Ri_b(z)=\frac{(g/\theta_{vs})\,[\thv(z)-\theta_{vs}]\,(z-z_s)}{u(z)^2+v(z)^2},
+\label{eq:rib}
+\end{equation}
+where $g$ is gravity, $\thv=\theta(1+0.61q)$ is virtual potential temperature ($\theta$ potential temperature, $q$ specific humidity), $\theta_{vs}$ and $z_s$ are its value and height at the lowest level, $z$ is height and $u,v$ are the wind components, with surface wind taken as zero. The numerator is a buoyancy term $B$ (stable layering resists mixing) and the denominator a shear term $S$ (shear drives mixing). $h$ is the lowest height where $Ri_b$ reaches 0.25, interpolated between levels. CESM2 heights come from its hybrid pressure levels through the hypsometric equation. Applied to all ARM soundings, the code reproduces PBLHT-SONDE's bulk Richardson value to a median of 1~m (interquartile range, IQR, $-5$ to $+6$~m; $n=4{,}847$). Sensitivity tests use a critical value of 0.5 and recompute ARM from a 64-m reference, the height of CESM2's lowest level.
+
+\subsection{Comparison and timing metrics}
+\emph{Weather.} HRRR $h$ is interpolated in time to each radiosonde launch (sonde times $t_s\approx$ 06:30, 12:30, 18:30~CDT; $n=8$, 24 and 7 pairs). I report medians, the median day-by-day error (HRRR $-$ ARM) and relative error, and the mean absolute error (MAE). Timing uses HRRR's peak hour, $t_{50}$ (when $h$ first reaches half its daily maximum) and the 09--12~CDT growth rate, compared with the lidar turbulent depth: the first height above the $\overline{w'^2}$ maximum where $\overline{w'^2}$ falls below 10\% of that maximum (signal-to-noise ratio $\ge0.015$, noise below half of $\overline{w'^2}$, continuous column from the surface).
+
+\emph{Climate.} Each radiosonde is assigned to the nearest CESM2 output time (about 1{,}200 soundings per time against 1{,}288 model days). Days cannot be paired, so the bias is the difference of medians. Timing uses same-day 6-h growth rates (07$\to$13 and 13$\to$19~CDT) for both datasets.
+
+\emph{Low cloud.} Observed low-cloud fraction $f$ is the share of ceilometer samples per hour with cloud base below 3~km or full obscuration (hours with $\ge60$ samples); HRRR uses its low-cloud cover. CESM2 archives low cloud only monthly, so the climate comparison is the JJA 24-h mean (42 months against 30{,}350 ceilometer hours).
+
+\emph{Published benchmark.} Instead of reproducing a figure, I compare the timing of HRRR's hourly $h$ (Fig.~\ref{fig:main}b) with the land diurnal cycle of \citet{LiuLiang2010} and describe the differences (Section~\ref{sec:lit}).
+
+%====================================================================
+\section{Results}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_pblh_diurnal.pdf}
+\caption{PBL height $h$ (bulk Richardson, critical value 0.25) and low-cloud fraction $f$ at ARM SGP. (a) JJA 2001--2014 medians (markers) and IQR (bars) at the four CESM2 output times: ARM radiosondes ($n\approx1{,}200$ per time) vs.\ CESM2 ($n=1{,}288$ days). (b) 22 days of JJA 2023: HRRR hourly median (dashed) and IQR (shading); ARM and HRRR medians at sonde times $t_s$ with IQR bars ($n=8$, 24, 7); solid lines only join the sonde times. (c) Hourly $f$ on the three shallow-cumulus days, ceilometer vs.\ HRRR; dashed lines $\bar f$ are daytime means over 36 paired hours. (d) JJA 2001--2014 24-h mean $\bar f$, ceilometer vs.\ CESM2 (monthly data, hence flat). CESM2 is right at midday but too deep at night; HRRR is right at midday but late in the morning; both models make too little low cloud.}
+\label{fig:main}
+\end{figure}
+
+\subsection{PBL height in the climate model}
+At 13~CDT the CESM2 and ARM medians agree to 4~m (1{,}404 vs.\ 1{,}408~m; Fig.~\ref{fig:main}a, Table~\ref{tab:stats}), but only at midday. At 01~CDT the CESM2 stable layer is 609~m deep against 230~m observed, 2.6 times too deep, and at 07~CDT 482 against 167~m. From 07 to 13~CDT CESM2 grows more slowly than observed (156 vs.\ 201~m~h$^{-1}$); from 13 to 19~CDT it keeps growing while the observed layer levels off (72 vs.\ 9~m~h$^{-1}$), ending 472~m too deep. The night bias persists with a critical value of 0.5 (844 vs.\ 385~m at 01~CDT). The midday match is a product of compensating errors.
+
+\subsection{PBL height and timing in the weather model}
+HRRR's midday median error is only $-16$~m ($-1\%$; Fig.~\ref{fig:main}b), yet the MAE is 206~m, about 13\% of the midday depth. In the morning HRRR is too shallow (median relative error $-34\%$), and the lidar shows why: HRRR reaches half its peak depth at 11.6~CDT against 9.7~CDT observed, then grows faster (347 vs.\ 202~m~h$^{-1}$ over 09--12~CDT) and catches up by noon. In the evening it is 15\% too shallow (1{,}522 vs.\ 2{,}038~m in the medians). Its hourly median peaks at 16~CDT.
+
+\begin{table}[t]
+\centering\small
+\caption{Summary statistics. Climate: JJA 2001--2014 medians, CESM2 vs.\ ARM (ARM recomputed from a 64-m reference in parentheses). Weather: 22 days in JJA 2023 at sonde times, HRRR vs.\ ARM; bias and relative bias are medians of day-by-day errors. Native: each model's own PBL height minus its bulk-Richardson $h$. Growth rates are same-day medians; lidar $n$ is the number of days with enough valid lidar hours.}
+\label{tab:stats}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+Quantity & Model & Observed (ARM) \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Climate track (CESM2)}}\\
+$h$ at 01 / 07 / 13 / 19 CDT (m) & 609 / 482 / 1{,}404 / 1{,}956 & 230 / 167 / 1{,}408 / 1{,}484 \newline (64-m ref.: 420 / 312 / 904 / 1{,}188)\\
+Growth 07$\to$13 / 13$\to$19 CDT (m h$^{-1}$) & 156 / 72 & 201 / 9 \\
+Native PBLH $-$ bulk-Ri $h$ (daily) & median $-63$ m, $r=0.84$, $n=1{,}288$ & -- \\
+Low-cloud fraction, JJA 24-h mean & $\approx$4\% (42 months) & 15.5\% (30{,}350 h)\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Weather track (HRRR)}}\\
+$h$ at 06:30 / 12:30 / 18:30 CDT (m) & 112 / 1{,}480 / 1{,}522 & 163 / 1{,}531 / 2{,}038 \\
+Bias; relative bias (06:30 / 12:30 / 18:30) & $-16$ / $-16$ / $-195$ m; $-34$ / $-1$ / $-15\%$ & -- \\
+MAE (06:30 / 12:30 / 18:30) & 42 / 206 / 344 m & -- \\
+Native HPBL $-$ bulk-Ri $h$ & $-49$ / $-277$ / $+25$ m & -- \\
+Peak hour; $t_{50}$ (CDT) & 16; 11.6 ($n=22$) & --; 9.7 (lidar, $n=6$)\\
+Growth 09--12 CDT (m h$^{-1}$) & 347 ($n=22$) & 202 (lidar, $n=7$)\\
+Low-cloud fraction, Cu days, daytime mean & 13.6\% & 23.7\% (36 paired h)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Vertical structure and diagnosis}
+\label{sec:res-profiles}
+At 07~CDT the observed $\thv$ profile has a strong surface-based inversion, steepest next to the ground (Fig.~\ref{fig:profiles}a). CESM2's lowest level is near 64~m, so it cannot represent the bottom of that inversion. Recomputing ARM from 64~m raises the observed 01~CDT $h$ from 230 to 420~m, removing about half of the 379-m bias. The other half is consistent with excess shear: over the lowest 500~m CESM2's shear term $S$ in Eq.~(\ref{eq:rib}) is 1.5--2.1 times ARM's at 01 and 07~CDT, while its buoyancy term $B$ is close to (slightly below) the 64-m ARM value. Larger $S$ means smaller $Ri_b$, so 0.25 is reached higher up. HRRR, with much finer near-surface levels, follows the observed profiles closely. The CESM2 column also appears a few kelvin warmer than ARM in the lowest 3~km; I have not verified whether this is a real bias or a difference in computing $\thv$, so I do not interpret it.
+
+The models' own PBL diagnostics differ from the common one: HRRR's HPBL is 277~m below the bulk-Richardson $h$ at midday, and CESM2's daily PBLH 63~m below it (correlation 0.84). Comparing each model's own number would have mixed definitions with physics.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_profiles.pdf}
+\caption{Virtual potential temperature $\thv$ profiles, 0--3~km above ground. (a, b) 07 and 13~CDT, JJA 2001--2014: ARM radiosondes vs.\ CESM2. (c, d) About 06:30 and 12:30~CDT on the 22 days of 2023: ARM vs.\ HRRR. Lines are medians, shading the IQR at each height; dashed lines mark each dataset's $h$. Constant $\thv$ with height indicates a well-mixed layer, increasing $\thv$ a stable layer. CESM2 misses the shallow surface inversion at 07~CDT; HRRR follows the observed structure.}
+\label{fig:profiles}
+\end{figure}
+
+\subsection{Shallow convection}
+On the three cumulus days the ceilometer shows low cloud building from late morning to nearly 50\% around 11--14~CDT, while HRRR stays at 10--20\% (Fig.~\ref{fig:main}c): daytime means are 13.6 against 23.7\%, about half. In the climate track CESM2's low-cloud fraction is about 4\% against 15.5\% observed (Fig.~\ref{fig:main}d), about a quarter. The panels average different hours and periods, so they are compared within, not across, tracks.
+
+%====================================================================
+\section{Discussion}
+
+\subsection{Comparison with the literature and physical interpretation}
+\label{sec:lit}
+\emph{Agreement.} HRRR's hourly median peaks at 16~CDT (15:00 local standard time), matching the land peak of \citet{LiuLiang2010}. The comparison differs from theirs in three ways: their climatology pools 14 campaigns at many sites with their own sounding algorithm, mine is one site and one model with the bulk Richardson method, and the three daily ARM soundings cannot resolve the peak hour at SGP; the agreement is therefore between HRRR and the published climatology. CESM2's deep night layer agrees with \citet{Seidel2012}, now with CLUBB in CAM6 rather than the CAM5 schemes they tested.
+
+\emph{Disagreement.} CLUBB was designed to improve shallow convection \citep{Bogenschutz2012}, yet CESM2 produces a quarter of the observed low cloud at SGP. Part of the gap may come from the comparison itself: the ceilometer gives the fraction of \emph{time} a cloud is overhead at one point, the model the fraction of \emph{area} covered in a 100-km box, and the two cloud definitions differ (base below 3~km vs.\ cloud below 700~hPa). These would have to be very large to explain a factor of four, and the HRRR comparison, matched day by day and at 3~km, shows the same direction. A real deficit in CESM2's summer shallow cumulus over land is the more likely explanation, although the cause cannot be isolated here (Section~\ref{sec:caveat}).
+
+\emph{Course concepts.} \emph{TKE budget:} at night, shear production of turbulence is opposed by negative buoyancy production; $Ri_b$ is a bulk measure of their ratio, so CESM2's excess shear translates into a deeper turbulent layer. In similarity theory the gradient Richardson number maps onto the stability parameter $z/L$; the bulk form is its layer-integrated counterpart, and least reliable in thin stable layers. \emph{Entrainment:} daytime growth follows the zero-order jump model \citep{Tennekes1973,Stull1988},
+\begin{equation}
+\frac{dh}{dt}=(1+2A)\,\frac{(\overline{w'\thv'})_s}{\gamma\,h},\qquad A\approx0.2,
+\label{eq:growth}
+\end{equation}
+where $(\overline{w'\thv'})_s$ is the surface virtual heat flux (proportional to the buoyancy flux), $\gamma$ the $\thv$ lapse rate above the layer and $A$ the ratio of entrainment to surface heat flux. Growth is fastest when $h$ is small, so CESM2's slow morning growth is consistent with starting from a layer three times too deep, and HRRR's late but fast growth with a persistent morning inversion that heating must first erode. Because surface fluxes were not compared, Eq.~(\ref{eq:growth}) interprets the timing but does not explain it quantitatively. \emph{Moist convection:} shallow cumulus are the tops of thermals that reach the lifting condensation level (LCL), so they depend on both PBL depth and PBL humidity.
+
+\subsection{What can and cannot be attributed to the turbulence schemes}
+\label{sec:caveat}
+The two models differ in nearly every component, so the differences in Fig.~\ref{fig:main} cannot be attributed to MYNN-EDMF versus CLUBB alone:
+\begin{enumerate}
+\item \emph{Initialization and data assimilation.} HRRR assimilates observations hourly, and the forecasts used here are 0--12~h old, so the large-scale state, soil moisture and morning inversion start close to reality \citep{Dowell2022}. CESM2 is coupled and free-running since 1850: errors in the low-level jet, moisture transport, soil moisture or column temperature (the possible warm offset in Fig.~\ref{fig:profiles}) are part of its climate and feed into $h$ and cloud.
+\item \emph{Resolution.} 3~km against about 100~km horizontally, and 51 against 32 vertical levels; CESM2's lowest level is near 64~m. Vertical resolution alone explains about half of CESM2's night bias (Section~\ref{sec:res-profiles}).
+\item \emph{Land surface.} HRRR uses the RUC land-surface model and CESM2 the Community Land Model version~5. The surface heat flux is the numerator of Eq.~(\ref{eq:growth}), and the Bowen ratio controls PBL humidity and cloud base, so land-model differences alter growth and cloud before any turbulence scheme acts. Surface fluxes were not evaluated.
+\item \emph{Clouds, microphysics and convection.} HRRR uses Thompson aerosol-aware microphysics, subgrid clouds from MYNN-EDMF and no convection scheme; CESM2 uses MG2 microphysics, clouds from CLUBB's assumed probability distribution and the Zhang--McFarlane deep-convection scheme. Low cloud thus depends on several schemes and on cloud--radiation feedbacks.
+\item \emph{Sampling and period.} 22 selected, mostly clear days in 2023 against all days of 14 summers under CMIP6 historical forcing. The 2023 daytime $h$ lies within the 2001--2014 range, but 2023 nights were the shallowest of the 15 summers (median 81~m at 01~CDT); because the HRRR comparison is matched day by day, this affects context, not the HRRR errors.
+\item \emph{Output.} Hourly HRRR against 6-hourly CESM2 profiles, daily PBLH and monthly low cloud.
+\end{enumerate}
+The study therefore evaluates each modelling system as delivered, which is what forecast and projection users receive, and the common diagnostic identifies the \emph{proximate} cause of CESM2's night bias: half resolution, half excess shear. It cannot identify the \emph{root} cause (the shear could come from CLUBB's momentum mixing, the simulated low-level jet or land--atmosphere coupling), nor show that MYNN-EDMF is the better scheme, because HRRR is also constrained by observations and runs at 30 times finer horizontal resolution. Isolating the schemes needs controlled experiments: single-column CESM2 and single-column WRF with MYNN-EDMF under the same observed forcing at SGP, CESM2 with winds nudged to a reanalysis, or HRRR-like runs at coarser resolution.
+
+\subsection{Other ways to measure shallow convection}
+Low-cloud fraction measures how much shallow cloud exists, not how vigorous the convection is. Course concepts suggest more direct measures, each with an ARM counterpart:
+\begin{itemize}
+\item \emph{Cloud-base height relative to the LCL and $h$}, which tests whether thermals overshooting the PBL top reach condensation (ceilometer).
+\item \emph{Cloud-top height and cloud depth}, which separate forced from active cumulus (a 300-m threshold at SGP; \citealp{ZhangKlein2013}) and reflect humidity at the PBL top and stability above (cloud radar).
+\item \emph{Convective mass flux and updraft statistics at cloud base.} Mass flux $M=\rho\,a\,w_u$ (density, updraft area fraction, updraft speed) is central to shallow-convection theory. MYNN-EDMF diagnoses plume mass flux and plume top; CLUBB has no explicit plumes, but its $\overline{w'^2}$ and $\overline{w'^3}$ at cloud base describe updraft strength. The Doppler lidar measures the same moments, and \citet{Lareau2018} found that most SGP cumulus are fed by coherent subcloud updrafts whose strength, with cloud-layer stability, helps control cloud cover.
+\item \emph{Moisture and stability at the PBL top}: relative humidity at $h$, the moisture and $\thv$ jumps across the inversion, and convective inhibition (radiosondes and model profiles).
+\item \emph{Cloud liquid water and radiative effect}: liquid water path and surface shortwave cloud effect (microwave radiometer and radiometers).
+\end{itemize}
+HRRR's standard output already includes several of these, such as cloud-base and cloud-top heights; CESM2's standard CMIP6 output lacks sub-daily cloud-base, cloud-top and turbulence-moment fields, another reason for a dedicated rerun.
+
+\subsection{Limitations}
+The cumulus results rest on 3 days (36 paired hours) and the HRRR morning and evening statistics on 8 and 7 soundings. Lidar timing uses only 6 days for $t_{50}$ and 7 for growth, because the usable signal often ends at 1.3--1.7~km in the afternoon, below the PBL top; the lidar is therefore used for morning growth only. One CESM2 member cannot show the model's internal spread. The bulk Richardson method is least certain in shallow stable layers, exactly where CESM2's largest bias lies; the 64-m and 0.5 sensitivity tests bound but do not remove this uncertainty.
+
+%====================================================================
+\section{Conclusions}
+
+(Q1) HRRR reproduces the midday PBL height (median error $-1\%$) and the afternoon peak time, but grows about 2~h late and collapses early, with day-to-day errors of about 200~m. CESM2 is right at midday for the wrong reasons: a night-time stable layer 2.6 times too deep (half vertical resolution, half excess shear), slow morning growth and continued afternoon growth. The models' own PBL diagnostics differ from the common one by up to 277~m. (Q2) HRRR produces about half the observed low cloud on cumulus days, and CESM2 about a quarter in the summer mean. (Q3) Day-by-day evaluation exposes HRRR timing errors that a near-perfect median hides, and a midday climate mean hides CESM2's compensating errors; both kinds of model should be judged across the full diurnal cycle, including night. These are differences between two modelling systems, not two turbulence schemes alone. Low-cloud fraction measures only how much shallow cloud forms; cloud-base mass flux, updraft statistics and cloud depth relative to the LCL would test how well each model represents the convection itself.
+
+A next step is to run the CESM2 single-column model and a single-column model with MYNN-EDMF at SGP under the same observed forcing, with hourly PBL-height, cloud-base and turbulence-moment output, so that the two turbulence schemes can be compared under identical large-scale conditions.
+
+%====================================================================
+\bibliographystyle{plainnat}
+\bibliography{final_report}
+
+%====================================================================
+\appendix
+\sloppy
+\section*{Appendix}
+
+\paragraph{Code.} All analysis and figure scripts (Python: xarray, NumPy, pandas, matplotlib, cartopy) run in order from \texttt{run\_all.ipynb}: \texttt{pblh.py}, \texttt{validate\_15jul.py}, \texttt{compute\_all.py}, \texttt{extra\_stats.py}, \texttt{cesm2\_native\_pblh.py}, \texttt{cloud\_fraction.py}, \texttt{tke\_turbulence.py}, \texttt{pbl\_timing.py}, \texttt{bulk\_budget.py}, \texttt{make\_figures.py}, \texttt{make\_domain\_map.py}; download and extraction scripts are in \texttt{code/scripts/}. Repository: \todo{add code repository URL}.
+
+\paragraph{Data availability.} All data were accessed in October--November 2026.
+\begin{itemize}
+\item ARM balloon-borne sounding system, datastream \texttt{sgpsondewnpnC1.b1} (processing level b1), JJA 2001--2014 and 2023: ARM Data Center, \url{https://adc.arm.gov}, doi:10.5439/1021460.
+\item ARM PBL height from radiosondes, \texttt{sgppblhtsonde1mcfarlC1.c1} (level c1): doi:10.5439/1150253.
+\item ARM ceilometer, \texttt{sgpceilC1.b1} (level b1), JJA 2001--2014 and 2023: doi:10.5439/1181954.
+\item ARM Doppler lidar vertical-velocity statistics, \texttt{sgpdlprofwstats4newsC1.c1} (level c1), 22 days in 2023: ARM Data Center; product described by \citet{Newsom2019}.
+\item NOAA HRRR version~4, surface and native-level GRIB2, 12~UTC runs: NOAA Open Data Dissemination archive, Google Cloud bucket \texttt{high-resolution-rapid-refresh}.
+\item CESM2 CMIP6 historical r11i1p1f1, 6-hourly model-level ta, hus, ua, va, ps (CMIP6 table 6hrLev, data specification 01.00.31, files created 2020-02-03): Earth System Grid Federation, doi:10.22033/ESGF/CMIP6.7627 \citep{Danabasoglu2019data}; accessed through NCAR's CMIP6 collection on GLADE.
+\item CESM2 daily PBLH and monthly CLDLOW from the same run's model-output time series (case \texttt{b.e21.BHIST.f09\_g17.CMIP6-historical.011}, CAM history files h1 and h0): NCAR GLADE campaign storage (requires an NCAR account).
+\end{itemize}
+The ARM and CMIP6 data are archived with DOIs, but ARM may reprocess datastreams into new versions. The HRRR archive is an operational, continuously extended archive without a version DOI.
+
+\paragraph{Use of AI.} I used Claude and ChatGPT for brainstorming, for editing the wording of this report and the presentation slides, and for help writing and debugging the analysis and plotting code. All results come from my own scripts and data, I made the research and interpretation decisions, and I checked every reference against the original source.
+
+\end{document}

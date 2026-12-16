@@ -1,0 +1,5 @@
+period,n,ARM median,HRRR median,median bias,MAE,bias IQR,median rel. bias %,HPBL median bias
+morning (~06:30),8,163.0,112.0,-16.0,42.0,-76 to -13,-34.0,-49.0
+midday (~12:30),24,1531.0,1480.0,-16.0,206.0,-134 to 94,-1.0,-277.0
+evening (~18:30),7,2038.0,1522.0,-195.0,344.0,-516 to -127,-15.0,25.0
+all,39,1430.0,1374.0,-57.0,197.0,-168 to 10,-4.0,-193.0

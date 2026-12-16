@@ -1,0 +1,5 @@
+1:0:d=2023081912:TCDC:boundary layer cloud layer:8 hour fcst::lon=262.527767,lat=36.609077,val=0
+2:736965:d=2023081912:LCDC:low cloud layer:8 hour fcst::lon=262.527767,lat=36.609077,val=0
+3:1509906:d=2023081912:MCDC:middle cloud layer:8 hour fcst::lon=262.527767,lat=36.609077,val=0
+4:2002858:d=2023081912:HCDC:high cloud layer:8 hour fcst::lon=262.527767,lat=36.609077,val=4
+5:2443826:d=2023081912:TCDC:entire atmosphere:8 hour fcst::lon=262.527767,lat=36.609077,val=4

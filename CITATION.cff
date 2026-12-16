@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Weather and climate model boundary layers: PBL height and shallow cumulus in HRRR and CESM2 at ARM SGP (code and data)"
+authors:
+  - family-names: Forson
+    given-names: Peter Kwasi
+    affiliation: "University of Nevada, Reno"
+version: 1.0.0
+date-released: 2026-12-15
+license: MIT
+keywords:
+  - planetary boundary layer
+  - shallow cumulus
+  - HRRR
+  - CESM2
+  - ARM SGP

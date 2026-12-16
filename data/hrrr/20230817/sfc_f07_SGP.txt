@@ -1,0 +1,7 @@
+1:0:d=2023081712:PRES:surface:7 hour fcst::lon=262.527767,lat=36.609077,val=97580
+2:1502662:d=2023081712:HGT:surface:7 hour fcst::lon=262.527767,lat=36.609077,val=304.763
+3:3656357:d=2023081712:TMP:2 m above ground:7 hour fcst::lon=262.527767,lat=36.609077,val=308.279
+4:4942331:d=2023081712:SPFH:2 m above ground:7 hour fcst::lon=262.527767,lat=36.609077,val=0.01067
+5:6624082:d=2023081712:UGRD:10 m above ground:7 hour fcst::lon=262.527767,lat=36.609077,val=-1.785
+6:9005697:d=2023081712:VGRD:10 m above ground:7 hour fcst::lon=262.527767,lat=36.609077,val=-1.69009
+7:11387312:d=2023081712:HPBL:surface:7 hour fcst::lon=262.527767,lat=36.609077,val=885.254
